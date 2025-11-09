@@ -1,0 +1,16 @@
+RewriteEngine On
+
+# Block directory traversal attempts
+RewriteCond %{REQUEST_URI} (\.\./|\.\.\\)
+RewriteRule ^.*$ /file_portal/index.php [R=302,L]
+
+# Redirect non-existing files/folders to homepage
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^.*$ /file_portal/index.php [R=302,L]
+
+# Block direct access to sensitive files
+<FilesMatch "(\.env|db\.php|config\.php)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
